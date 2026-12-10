@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4f2045724da4731e0b185c1dc020fd33",
+    "content-hash": "7e5584eb97d06f173327d4c25f5eb1c3",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -10375,10 +10375,7 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "roave/security-advisories": 20,
-        "webware/traccio": 20,
-        "webware/webware-async": 15,
-        "webware/webware-configmanager": 15,
-        "webware/webware-console": 15
+        "webware/traccio": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

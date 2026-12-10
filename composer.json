@@ -25,9 +25,9 @@
         "mezzio/mezzio-fastroute": "^3.14",
         "mezzio/mezzio-helpers": "^5.20",
         "mezzio/mezzio-laminasviewrenderer": "^3.0",
-        "webware/webware-async": "^1.0@alpha",
-        "webware/webware-configmanager": "^1.0@alpha",
-        "webware/webware-console": "^1.0@alpha",
+        "webware/webware-async": "^1.0.0-alpha.1",
+        "webware/webware-configmanager": "^1.0.0-alpha.6",
+        "webware/webware-console": "^1.0.0-alpha.12",
         "webware/webware-tools": "^2.0"
     },
     "require-dev": {
