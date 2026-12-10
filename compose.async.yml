@@ -1,0 +1,21 @@
+services:
+  async:
+    build:
+      context: .
+      dockerfile: docker/async/Dockerfile
+    entrypoint: ["/usr/local/bin/dev-entrypoint.sh"]
+    command: ["php", "vendor/bin/webware", "async:start", "--workers=2", "--hot-reload"]
+    working_dir: /workspace/mezzio-true-async
+    ports:
+      - "8080:8080"
+    stop_signal: SIGTERM
+    stop_grace_period: 10s
+    environment:
+      COMPOSER_HOME: /tmp/composer-cache
+      WEBWARE_DEV_MODE: "1"
+    volumes:
+      - ..:/workspace
+      - composer-cache:/tmp/composer-cache
+
+volumes:
+  composer-cache:

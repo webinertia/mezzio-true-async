@@ -1,0 +1,116 @@
+{
+    "name": "webware/mezzio-true-async",
+    "description": "A Mezzio application on the TrueAsync server, built to benchmark a realistic workload",
+    "license": "BSD-3-Clause",
+    "keywords": [
+        "mezzio",
+        "custom skeleton"
+    ],
+    "authors": [
+        {
+            "name": "Joey Smith",
+            "email": "jsmith@webinertia.net",
+            "homepage": "https://github.com/webinertia/mezzio-true-async/discussions",
+            "role": "Developer"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../webware-async*",
+            "options": {
+                "symlink": true,
+                "reference": "auto"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../webware-configmanager*",
+            "options": {
+                "symlink": true,
+                "reference": "auto"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../webware-console*",
+            "options": {
+                "symlink": true,
+                "reference": "auto"
+            }
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/webinertia/webware-async"
+        }
+    ],
+    "require": {
+        "php": "~8.4.1 || ~8.5.0 || ~8.6.0",
+        "laminas/laminas-component-installer": "^3.7",
+        "laminas/laminas-diactoros": "^3.8",
+        "laminas/laminas-servicemanager": "^4.5",
+        "laminas/laminas-stdlib": "^3.21",
+        "laminas/laminas-view": "^3.0",
+        "mezzio/mezzio": "^3.26",
+        "mezzio/mezzio-fastroute": "^3.14",
+        "mezzio/mezzio-helpers": "^5.20",
+        "mezzio/mezzio-laminasviewrenderer": "^3.0",
+        "webware/webware-async": "1.0.x-dev",
+        "webware/webware-configmanager": "1.0.x-dev",
+        "webware/webware-console": "1.0.x-dev",
+        "webware/webware-tools": "^2.0"
+    },
+    "require-dev": {
+        "infection/infection": "^0.35.0",
+        "phpbench/phpbench": "^1.7",
+        "phpunit/phpunit": "^13.4.4",
+        "roave/security-advisories": "dev-master",
+        "webware/traccio": "1.1.x-dev"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/App/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AppTest\\": "test/unit/",
+            "AppTestIntegration\\": "test/integration/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.6.0"
+        },
+        "allow-plugins": {
+            "infection/extension-installer": true,
+            "laminas/laminas-component-installer": false
+        }
+    },
+    "scripts": {
+        "clear-config-cache": "php bin/clear-config-cache.php",
+        "pre-install-cmd": "@php bin/prepare-path-repositories.php",
+        "pre-update-cmd": "@php bin/prepare-path-repositories.php",
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "php -S 0.0.0.0:8080 -t public/"
+        ],
+        "serve:async": "php vendor/bin/webware async:start",
+        "dev:enable": "php vendor/bin/webware dev:mode --enable",
+        "dev:disable": "php vendor/bin/webware dev:mode --disable",
+        "dev:status": "php vendor/bin/webware dev:mode --status",
+        "dev:clear-cache": "php vendor/bin/webware dev:mode --clear-cache",
+        "test": "phpunit --no-coverage --colors=always --testsuite \"unit test\"",
+        "test-coverage": "phpunit --colors=always --coverage-clover clover.xml --coverage-text",
+        "test-integration": "phpunit --no-coverage --colors=always --testsuite \"integration test\"",
+        "mutation-test": "infection",
+        "test-all": [
+            "@test",
+            "@test-integration",
+            "@mutation-test"
+        ]
+    }
+}
