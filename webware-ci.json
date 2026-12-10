@@ -4,7 +4,7 @@
   ],
   "run_integration": true,
   "integration_php_version": "",
-  "composer_options": "--ignore-platform-req=ext-true_async --ignore-platform-req=ext-true_async_server",
+  "composer_options": "--ignore-platform-req=php --ignore-platform-req=ext-true_async --ignore-platform-req=ext-true_async_server",
   "enable_codecov": true,
   "enable_infection": true,
   "coverage_php_version": "8.6",

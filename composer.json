@@ -14,36 +14,6 @@
             "role": "Developer"
         }
     ],
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../webware-async*",
-            "options": {
-                "symlink": true,
-                "reference": "auto"
-            }
-        },
-        {
-            "type": "path",
-            "url": "../webware-configmanager*",
-            "options": {
-                "symlink": true,
-                "reference": "auto"
-            }
-        },
-        {
-            "type": "path",
-            "url": "../webware-console*",
-            "options": {
-                "symlink": true,
-                "reference": "auto"
-            }
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/webinertia/webware-async"
-        }
-    ],
     "require": {
         "php": "~8.4.1 || ~8.5.0 || ~8.6.0",
         "laminas/laminas-component-installer": "^3.7",
@@ -55,9 +25,9 @@
         "mezzio/mezzio-fastroute": "^3.14",
         "mezzio/mezzio-helpers": "^5.20",
         "mezzio/mezzio-laminasviewrenderer": "^3.0",
-        "webware/webware-async": "1.0.x-dev",
-        "webware/webware-configmanager": "1.0.x-dev",
-        "webware/webware-console": "1.0.x-dev",
+        "webware/webware-async": "^1.0.0-alpha.1",
+        "webware/webware-configmanager": "^1.0.0-alpha.6",
+        "webware/webware-console": "^1.0.0-alpha.12",
         "webware/webware-tools": "^2.0"
     },
     "require-dev": {
@@ -92,8 +62,6 @@
     },
     "scripts": {
         "clear-config-cache": "php bin/clear-config-cache.php",
-        "pre-install-cmd": "@php bin/prepare-path-repositories.php",
-        "pre-update-cmd": "@php bin/prepare-path-repositories.php",
         "serve": [
             "Composer\\Config::disableProcessTimeout",
             "php -S 0.0.0.0:8080 -t public/"

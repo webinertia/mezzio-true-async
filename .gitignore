@@ -9,7 +9,6 @@
 /infection.log
 /summary.log
 /vendor/
-/composer.lock
 /.vscode
 /config/development.config.php
 /config/autoload/development.local.php
