@@ -14,7 +14,6 @@ declare(strict_types=1);
 
 namespace App;
 
-
 /**
  * @phpstan-type dependencyArray array{
  *                      delegators?: array<class-string, list<class-string>>,
@@ -102,9 +101,9 @@ final class ConfigProvider
     public function __invoke(): array
     {
         return [
-            'dependencies'          => $this->getDependencies(),
-            'router'                => $this->getRouteProviders(),
-            'templates'             => $this->getTemplates(),
+            'dependencies' => $this->getDependencies(),
+            'router'       => $this->getRouteProviders(),
+            'templates'    => $this->getTemplates(),
         ];
     }
 }
