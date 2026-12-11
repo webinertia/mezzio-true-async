@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7e5584eb97d06f173327d4c25f5eb1c3",
+    "content-hash": "fae494edb827f428fb13d48843dc0d73",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -2463,6 +2463,76 @@
             "published-time": "2026-10-28T15:57:48+00:00"
         },
         {
+            "name": "php-standard-library/json",
+            "version": "6.4.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-standard-library/json.git",
+                "reference": "3b17984cac8fb9245945552adc85620d7d2a5de2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-standard-library/json/zipball/3b17984cac8fb9245945552adc85620d7d2a5de2",
+                "reference": "3b17984cac8fb9245945552adc85620d7d2a5de2",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "php": "~8.4.0 || ~8.5.0 || ~8.6.0",
+                "php-standard-library/foundation": "^6.0",
+                "php-standard-library/type": "^6.4"
+            },
+            "conflict": {
+                "azjezz/psl": "*"
+            },
+            "require-dev": {
+                "php-standard-library/collection": "^6.0",
+                "php-standard-library/math": "^6.0",
+                "php-standard-library/str": "^6.0",
+                "phpunit/phpunit": "^13.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-next": "6.4.x-dev"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "src/Psl/bootstrap.php"
+                ],
+                "psr-4": {
+                    "Psl\\Json\\": "src/Psl/Json/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Seifeddine Gmati",
+                    "email": "azjezz@carthage.software"
+                },
+                {
+                    "name": "Contributors",
+                    "homepage": "https://github.com/php-standard-library/php-standard-library/graphs/contributors"
+                }
+            ],
+            "description": "JSON encoding and decoding with typed exceptions and sensible defaults",
+            "homepage": "https://php-standard-library.dev",
+            "keywords": [
+                "decoding",
+                "encoding",
+                "json"
+            ],
+            "support": {
+                "source": "https://github.com/php-standard-library/json/tree/6.4.2"
+            },
+            "time": "2026-10-27T23:29:50+00:00",
+            "published-time": "2026-10-28T15:57:48+00:00"
+        },
+        {
             "name": "php-standard-library/locale",
             "version": "6.4.2",
             "source": {
@@ -4449,16 +4519,16 @@
         },
         {
             "name": "webware/webware-async",
-            "version": "1.0.0-alpha.1",
+            "version": "1.0.0-alpha.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webinertia/webware-async.git",
-                "reference": "0ab692f05720ba67e9eb85f5259cfcc3841713d8"
+                "reference": "4d1018d9f824c217170dc9ac12513a492a96aaeb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webinertia/webware-async/zipball/0ab692f05720ba67e9eb85f5259cfcc3841713d8",
-                "reference": "0ab692f05720ba67e9eb85f5259cfcc3841713d8",
+                "url": "https://api.github.com/repos/webinertia/webware-async/zipball/4d1018d9f824c217170dc9ac12513a492a96aaeb",
+                "reference": "4d1018d9f824c217170dc9ac12513a492a96aaeb",
                 "shasum": ""
             },
             "require": {
@@ -4467,12 +4537,17 @@
                 "laminas/laminas-diactoros": "^3.10",
                 "php": "^8.6",
                 "php-standard-library/env": "^6.4",
+                "php-standard-library/file": "^6.4",
+                "php-standard-library/filesystem": "^6.4",
+                "php-standard-library/json": "^6.4",
                 "php-standard-library/type": "^6.4.2",
                 "psr/container": "^2.0",
                 "psr/http-message": "^1.1 || ^2.0",
                 "psr/http-server-handler": "^1.0",
+                "psr/http-server-middleware": "^1.0",
                 "symfony/console": "^7.4 || ^8.0",
-                "webware/webware-event": "^1.0@alpha"
+                "webware/webware-event": "^1.0@alpha",
+                "webware/webware-filewriter": "^1.0@alpha"
             },
             "require-dev": {
                 "infection/infection": "^0.35.0",
@@ -4525,10 +4600,10 @@
             "support": {
                 "chat": "https://discord.gg/89DfgmuF6C",
                 "issues": "https://github.com/webinertia/webware-async/issues",
-                "source": "https://github.com/webinertia/webware-async/tree/1.0.0-alpha.1"
+                "source": "https://github.com/webinertia/webware-async/tree/1.0.0-alpha.2"
             },
-            "time": "2026-12-10T06:11:37+00:00",
-            "published-time": "2026-12-10T07:59:32+00:00"
+            "time": "2026-12-11T02:45:51+00:00",
+            "published-time": "2026-12-11T03:54:47+00:00"
         },
         {
             "name": "webware/webware-configmanager",
