@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fae494edb827f428fb13d48843dc0d73",
+    "content-hash": "f6ef031997abb51001c60c31b5a98be7",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -4519,16 +4519,16 @@
         },
         {
             "name": "webware/webware-async",
-            "version": "1.0.0-alpha.2",
+            "version": "1.0.0-alpha.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webinertia/webware-async.git",
-                "reference": "4d1018d9f824c217170dc9ac12513a492a96aaeb"
+                "reference": "7401b71fa15e87e6f4f13ccef3798ea4f2d83b89"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webinertia/webware-async/zipball/4d1018d9f824c217170dc9ac12513a492a96aaeb",
-                "reference": "4d1018d9f824c217170dc9ac12513a492a96aaeb",
+                "url": "https://api.github.com/repos/webinertia/webware-async/zipball/7401b71fa15e87e6f4f13ccef3798ea4f2d83b89",
+                "reference": "7401b71fa15e87e6f4f13ccef3798ea4f2d83b89",
                 "shasum": ""
             },
             "require": {
@@ -4546,6 +4546,7 @@
                 "psr/http-server-handler": "^1.0",
                 "psr/http-server-middleware": "^1.0",
                 "symfony/console": "^7.4 || ^8.0",
+                "webware/webware-configmanager-provider-ordering": "^1.0.1",
                 "webware/webware-event": "^1.0@alpha",
                 "webware/webware-filewriter": "^1.0@alpha"
             },
@@ -4559,12 +4560,12 @@
                 "phpunit/phpunit": "^13.4",
                 "roave/security-advisories": "dev-master",
                 "true-async/ide-helper": "^1.0",
-                "webware/provider-ordering-preprocessor": "^1.0",
+                "webware/webware-configmanager": "^1.0",
                 "webware/webware-console": "^1.0@alpha",
                 "webware/webware-tools": "^2.1"
             },
             "suggest": {
-                "webware/provider-ordering-preprocessor": "Honours the LoadBefore attribute on this package's ConfigProvider, so the application provider loads after it",
+                "webware/webware-configmanager": "Reads the LoadBefore attribute on this package's ConfigProvider, so the application provider loads after it",
                 "webware/webware-console": "Lists the async:start command in the console menu"
             },
             "type": "library",
@@ -4600,10 +4601,10 @@
             "support": {
                 "chat": "https://discord.gg/89DfgmuF6C",
                 "issues": "https://github.com/webinertia/webware-async/issues",
-                "source": "https://github.com/webinertia/webware-async/tree/1.0.0-alpha.2"
+                "source": "https://github.com/webinertia/webware-async/tree/1.0.0-alpha.3"
             },
-            "time": "2026-12-11T02:45:51+00:00",
-            "published-time": "2026-12-11T03:54:47+00:00"
+            "time": "2026-12-12T21:24:17+00:00",
+            "published-time": "2026-12-12T21:43:53+00:00"
         },
         {
             "name": "webware/webware-configmanager",
@@ -4682,6 +4683,64 @@
             },
             "time": "2026-11-22T09:29:46+00:00",
             "published-time": "2026-11-22T09:31:56+00:00"
+        },
+        {
+            "name": "webware/webware-configmanager-provider-ordering",
+            "version": "1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/webinertia/webware-configmanager-provider-ordering.git",
+                "reference": "5ba7ceccc3d5e58f7b90cf7107029428d0b41237"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/webinertia/webware-configmanager-provider-ordering/zipball/5ba7ceccc3d5e58f7b90cf7107029428d0b41237",
+                "reference": "5ba7ceccc3d5e58f7b90cf7107029428d0b41237",
+                "shasum": ""
+            },
+            "require": {
+                "php": "~8.4.1 || ~8.5.0 || ~8.6.0"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35.0",
+                "laminas/laminas-config-aggregator": "^1.21",
+                "phpbench/phpbench": "^1.7",
+                "phpunit/phpunit": "^13.4.4",
+                "roave/backward-compatibility-check": "^8.21.0",
+                "roave/security-advisories": "dev-master",
+                "webware/webware-tools": "^2.0.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Webware\\ConfigManager\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Joey Smith",
+                    "email": "jsmith@webinertia.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Config provider ordering declared on the provider itself, shared by webware-configmanager and laminas/laminas-config-aggregator",
+            "keywords": [
+                "config-aggregator",
+                "config-provider",
+                "laminas",
+                "mezzio",
+                "webware"
+            ],
+            "support": {
+                "issues": "https://github.com/webinertia/webware-configmanager-provider-ordering/issues",
+                "source": "https://github.com/webinertia/webware-configmanager-provider-ordering/tree/1.0.2"
+            },
+            "time": "2026-12-12T20:07:12+00:00",
+            "published-time": "2026-12-12T20:07:18+00:00"
         },
         {
             "name": "webware/webware-console",
