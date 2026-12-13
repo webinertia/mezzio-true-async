@@ -15,7 +15,20 @@ declare(strict_types=1);
 use PhpDb\Adapter\AdapterInterface;
 use PhpDb\Mysql\Pdo\Driver;
 
+
 $env = static fn(string $name, string $default): string => getenv($name) ?: $default;
+
+// Pooling is a TrueAsync PDO feature. Without the extension the constants do not
+// exist, so a plain connection is used and the option block stays empty. CI and any
+// PHP-FPM host take that branch.
+$pool = defined(constant_name: 'PDO::ATTR_POOL_ENABLED')
+    ? [
+        PDO::ATTR_POOL_ENABLED              => true,
+        PDO::ATTR_POOL_MIN                  => 0,
+        PDO::ATTR_POOL_MAX                  => 10,
+        PDO::ATTR_POOL_HEALTHCHECK_INTERVAL => 30_000,
+    ]
+    : [];
 
 return [
     AdapterInterface::class => [
@@ -31,12 +44,7 @@ return [
             // defaults of its own, so the host decides. Without the pool, concurrent
             // coroutines share one connection and colliding unbuffered result sets fail
             // with SQLSTATE HY000 2014.
-            'driver_options' => [
-                PDO::ATTR_POOL_ENABLED              => true,
-                PDO::ATTR_POOL_MIN                  => 0,
-                PDO::ATTR_POOL_MAX                  => 10,
-                PDO::ATTR_POOL_HEALTHCHECK_INTERVAL => 30_000,
-            ],
+            'driver_options' => $pool,
         ],
     ],
 ];
