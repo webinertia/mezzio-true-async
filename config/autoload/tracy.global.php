@@ -16,7 +16,10 @@ use Tracy\Debugger;
 
 return [
     Debugger::class => [
-        'enable'       => Debugger::Development, // or Debugger::Production - disables tracy in production
+        // Tracy reads backwards: Development is false and Production is true, because the value
+        // lands in Debugger::$productionMode. The async bar does not consult this key, it renders
+        // whenever config['debug'] is true.
+        'enable'       => Debugger::Development,
         'dumpTheme'    => 'dark',
         'showLocation' => true,
         'keysToHide'   => [
