@@ -5,13 +5,9 @@ declare(strict_types=1);
 namespace App\QueryHandler;
 
 use App\Query\PingCountQuery;
+use InvalidArgumentException;
 use PhpDb\Adapter\AdapterInterface;
-use PhpDb\Sql\Exception\InvalidArgumentException;
-use PhpDb\Sql\Exception\RuntimeException;
-use PhpDb\Sql\Expression;
-use PhpDb\Sql\Sql;
-use Psl\Type;
-use Psl\Type\Exception\AssertException;
+use PhpDb\ResultSet\ResultSetInterface;
 use Webware\MessageBus\MessageInterface;
 use Webware\MessageBus\MessageStatus;
 use Webware\MessageBus\Query\QueryResult;
@@ -25,20 +21,18 @@ final readonly class PingCountHandler implements QueryHandlerInterface
         private AdapterInterface $adapter,
     ) {}
 
-    /**
-     * @throws AssertException
-     * @throws InvalidArgumentException
-     * @throws RuntimeException
-     */
+    /** @throws InvalidArgumentException */
     public function handle(MessageInterface $message): QueryResult
     {
-        Type\instance_of(PingCountQuery::class)->assert($message);
+        if (! $message instanceof PingCountQuery) {
+            throw new InvalidArgumentException(
+                message: 'Expected a ' . PingCountQuery::class . ', got ' . $message::class . '.',
+            );
+        }
 
-        $sql    = new Sql($this->adapter, 'async_ping');
-        $select = $sql->select()->columns(['total' => new Expression('COUNT(*)')]);
-
+        $result = $this->adapter->query('SELECT COUNT(*) AS total FROM async_ping');
         /** @var mixed $row */
-        $row = $sql->prepareStatementForSqlObject($select)->execute()?->current();
+        $row = $result instanceof ResultSetInterface ? $result->current() : null;
 
         return new QueryResult(
             $message,
