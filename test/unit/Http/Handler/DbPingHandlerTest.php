@@ -38,6 +38,21 @@ final class DbPingHandlerTest extends TestCase
     }
 
     #[Test]
+    public function itCastsTheRowCountToAnIntegerInHtml(): void
+    {
+        $request = new ServerRequest()
+            ->withAttribute(PingCountMiddleware::RESULT_ATTRIBUTE, 7.9)
+            ->withQueryParams(['format' => 'html']);
+
+        static::assertSame(
+            '<!doctype html><html><body><h1>async_ping rows: 7</h1></body></html>',
+            (string) new DbPingHandler()
+                ->handle($request)
+                ->getBody(),
+        );
+    }
+
+    #[Test]
     public function itRendersHtmlWhenAsked(): void
     {
         $request = self::request(
@@ -46,6 +61,32 @@ final class DbPingHandlerTest extends TestCase
             ->withQueryParams(['format' => 'html']);
         $response = new DbPingHandler()->handle($request);
 
-        static::assertStringContainsString('async_ping rows: 7', (string) $response->getBody());
+        static::assertSame(
+            '<!doctype html><html><body><h1>async_ping rows: 7</h1></body></html>',
+            (string) $response->getBody(),
+        );
+    }
+
+    #[Test]
+    public function itReportsZeroRowsWhenTheMiddlewareLeftNoResult(): void
+    {
+        $request = new ServerRequest();
+
+        /** @var array{rows: int} $payload */
+        $payload = json_decode(
+            (string) new DbPingHandler()
+                ->handle($request)
+                ->getBody(),
+            associative: true,
+            flags: JSON_THROW_ON_ERROR,
+        );
+
+        static::assertSame(0, $payload['rows']);
+        static::assertSame(
+            '<!doctype html><html><body><h1>async_ping rows: 0</h1></body></html>',
+            (string) new DbPingHandler()
+                ->handle($request->withQueryParams(['format' => 'html']))
+                ->getBody(),
+        );
     }
 }
