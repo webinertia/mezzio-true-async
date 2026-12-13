@@ -6,13 +6,20 @@ namespace AppTest;
 
 use App\ConfigProvider;
 use App\Http\Handler\Container\HomePageHandlerFactory;
+use App\Http\Handler\DbPingHandler;
 use App\Http\Handler\HomePageHandler;
 use App\Http\Handler\PingHandler;
+use App\Http\Middleware\Container\PingCountMiddlewareFactory;
+use App\Http\Middleware\PingCountMiddleware;
+use App\Query\PingCountQuery;
+use App\QueryHandler\Container\PingCountHandlerFactory;
+use App\QueryHandler\PingCountHandler;
 use App\RouteProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Webware\MessageBus\MessageBusInterface;
 
 use function dirname;
 
@@ -42,9 +49,12 @@ final class ConfigProviderTest extends TestCase
 
         $dependencies = [
             'factories'  => [
-                HomePageHandler::class => HomePageHandlerFactory::class,
+                HomePageHandler::class     => HomePageHandlerFactory::class,
+                PingCountMiddleware::class => PingCountMiddlewareFactory::class,
+                PingCountHandler::class    => PingCountHandlerFactory::class,
             ],
             'invokables' => [
+                DbPingHandler::class => DbPingHandler::class,
                 PingHandler::class   => PingHandler::class,
                 RouteProvider::class => RouteProvider::class,
             ],
@@ -75,9 +85,14 @@ final class ConfigProviderTest extends TestCase
         static::assertSame($templates, $provider->getTemplates());
         static::assertSame(
             [
-                'dependencies' => $dependencies,
-                'router'       => $router,
-                'templates'    => $templates,
+                'dependencies'             => $dependencies,
+                'router'                   => $router,
+                'templates'                => $templates,
+                MessageBusInterface::class => [
+                    'query_map' => [
+                        PingCountQuery::class => PingCountHandler::class,
+                    ],
+                ],
             ],
             $provider->__invoke(),
         );

@@ -29,13 +29,12 @@ $aggregator = new ConfigAggregator([
     Mezzio\Router\ConfigProvider::class,
     Laminas\Diactoros\ConfigProvider::class,
     ConfigManagerConfigProvider::class,
+    PhpDb\ConfigProvider::class,
+    PhpDb\Mysql\ConfigProvider::class,
+    Webware\MessageBus\ConfigProvider::class,
     AsyncConfigProvider::class,
     ConsoleConfigProvider::class,
-    class_exists(Webware\Traccio\ConfigProvider::class, )
-        ? Webware\Traccio\ConfigProvider::class
-        : function () {
-            return [];
-        },
+    Webware\TraccioAsync\ConfigProvider::class,
     // Default App module config
     ConfigProvider::class,
     // Load application config in a pre-defined order in such a way that local settings

@@ -14,6 +14,9 @@ declare(strict_types=1);
 
 namespace App;
 
+use Webware\MessageBus\ConfigProvider as MessageBusConfigProvider;
+use Webware\MessageBus\MessageBusInterface;
+
 /**
  * @phpstan-type dependencyArray array{
  *                      delegators?: array<class-string, list<class-string>>,
@@ -28,7 +31,6 @@ namespace App;
  *                      paths: array<string, list<string>>,
  *                      default_layout: string
  *                }
- * @phpstan-type consoleArray array{commands: array<string, class-string>}
  */
 final class ConfigProvider
 {
@@ -41,11 +43,15 @@ final class ConfigProvider
     {
         return [
             'factories'  => [
-                Http\Handler\HomePageHandler::class => Http\Handler\Container\HomePageHandlerFactory::class,
+                Http\Handler\HomePageHandler::class  => Http\Handler\Container\HomePageHandlerFactory::class,
+                Http\Middleware\PingCountMiddleware::class =>
+                    Http\Middleware\Container\PingCountMiddlewareFactory::class,
+                QueryHandler\PingCountHandler::class => QueryHandler\Container\PingCountHandlerFactory::class,
             ],
             'invokables' => [
-                Http\Handler\PingHandler::class => Http\Handler\PingHandler::class,
-                RouteProvider::class            => RouteProvider::class,
+                Http\Handler\DbPingHandler::class => Http\Handler\DbPingHandler::class,
+                Http\Handler\PingHandler::class   => Http\Handler\PingHandler::class,
+                RouteProvider::class              => RouteProvider::class,
             ],
         ];
     }
@@ -95,15 +101,23 @@ final class ConfigProvider
      * @phpstan-return array{
      *     dependencies: dependencyArray,
      *     router: routeProviderArray,
-     *     templates: templateArray
+     *     templates: templateArray,
+     *     Webware\MessageBus\MessageBusInterface: array{
+     *         query_map: array<class-string, class-string>
+     *     }
      * }
      */
     public function __invoke(): array
     {
         return [
-            'dependencies' => $this->getDependencies(),
-            'router'       => $this->getRouteProviders(),
-            'templates'    => $this->getTemplates(),
+            'dependencies'             => $this->getDependencies(),
+            'router'                   => $this->getRouteProviders(),
+            'templates'                => $this->getTemplates(),
+            MessageBusInterface::class => [
+                MessageBusConfigProvider::QUERY_MAP_KEY => [
+                    Query\PingCountQuery::class => QueryHandler\PingCountHandler::class,
+                ],
+            ],
         ];
     }
 }

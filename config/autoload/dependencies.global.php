@@ -32,5 +32,6 @@ return [
         'factories'  => [
             // Fully\Qualified\ClassName::class => Fully\Qualified\FactoryName::class,
         ],
+        // The async provider installs the request-scoped profiler on the adapter.
     ],
 ];

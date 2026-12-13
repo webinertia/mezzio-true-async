@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AppTest;
 
+use App\Http\Handler\DbPingHandler;
 use App\Http\Handler\HomePageHandler;
 use App\Http\Handler\PingHandler;
 use App\RouteProvider;
@@ -21,7 +22,7 @@ use Psr\Http\Server\MiddlewareInterface;
 final class RouteProviderTest extends TestCase
 {
     #[Test]
-    public function registersTheHomeAndPingRoutes(): void
+    public function registersTheHomePingAndDatabaseRoutes(): void
     {
         $middleware = $this->createStub(MiddlewareInterface::class);
 
@@ -44,7 +45,7 @@ final class RouteProviderTest extends TestCase
 
         $collector = $this->createMock(RouteCollectorInterface::class);
         $collector
-            ->expects($this->exactly(2))
+            ->expects($this->exactly(3))
             ->method('get')
             ->willReturnCallback(
                 static function (string $path, MiddlewareInterface $mw, ?string $name = null) use (
@@ -58,7 +59,10 @@ final class RouteProviderTest extends TestCase
 
         new RouteProvider()->registerRoutes($collector, $factory);
 
-        static::assertSame([['/', 'home'], ['/ping', 'api.ping']], $registered);
-        static::assertSame([HomePageHandler::class, PingHandler::class], $prepared);
+        static::assertSame(
+            [['/', 'home'], ['/ping', 'api.ping'], ['/db', 'api.db']],
+            $registered,
+        );
+        static::assertSame([HomePageHandler::class, PingHandler::class, DbPingHandler::class], $prepared);
     }
 }

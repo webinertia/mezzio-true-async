@@ -43,5 +43,13 @@ final class RouteProvider implements RouteProviderInterface
             ),
             'api.ping',
         );
+
+        $routeCollector->get(
+            '/db',
+            $middlewareFactory->prepare(
+                Http\Handler\DbPingHandler::class,
+            ),
+            'api.db',
+        );
     }
 }
