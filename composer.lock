@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "97ab5b269dec063f329e16fefb71238a",
+    "content-hash": "1a05f12736a87397eecbd0572b2fba91",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -5080,6 +5080,103 @@
             },
             "time": "2026-11-22T09:29:41+00:00",
             "published-time": "2026-11-22T09:31:51+00:00"
+        },
+        {
+            "name": "webware/webware-demo-blog",
+            "version": "1.0.0-alpha.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/webinertia/webware-demo-blog.git",
+                "reference": "187aa9a52db5a72c20fe0e1c165742f1bdbbe765"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/webinertia/webware-demo-blog/zipball/187aa9a52db5a72c20fe0e1c165742f1bdbbe765",
+                "reference": "187aa9a52db5a72c20fe0e1c165742f1bdbbe765",
+                "shasum": ""
+            },
+            "require": {
+                "ext-true_async": "*",
+                "laminas/laminas-diactoros": "^3.10",
+                "mezzio/mezzio": "^3.26",
+                "mezzio/mezzio-router": "^4.3",
+                "mezzio/mezzio-template": "^3.1",
+                "php": "~8.4.1 || ~8.5.0 || ~8.6.0",
+                "php-db/phpdb": "0.6.x-dev",
+                "psr/container": "^2.0",
+                "psr/http-message": "^1.1 || ^2.0",
+                "psr/http-server-handler": "^1.0",
+                "psr/http-server-middleware": "^1.0",
+                "symfony/console": "^7.4 || ^8.2",
+                "webware/message-bus": "^2.0.0-beta.11",
+                "webware/webware-console": "^1.0.0-alpha.12"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35.0",
+                "phpbench/phpbench": "^1.7",
+                "phpunit/phpunit": "^13.4.4",
+                "roave/backward-compatibility-check": "^8.21.0",
+                "roave/security-advisories": "dev-master",
+                "true-async/ide-helper": "^1.0",
+                "webware/webware-tools": "^2.1"
+            },
+            "type": "library",
+            "extra": {
+                "laminas": {
+                    "config-provider": "Webware\\Demo\\Blog\\ConfigProvider"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Webware\\Demo\\Blog\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "WebwareTest\\Demo\\Blog\\": "test/unit/",
+                    "WebwareTestIntegration\\Demo\\Blog\\": "test/integration/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit --no-coverage --colors=always --testsuite \"unit test\""
+                ],
+                "test-coverage": [
+                    "phpunit --colors=always --coverage-clover clover.xml --coverage-text"
+                ],
+                "test-integration": [
+                    "phpunit --no-coverage --colors=always --testsuite \"integration test\""
+                ],
+                "mutation-test": [
+                    "infection"
+                ],
+                "test-all": [
+                    "@test && @test-integration && @mutation-test"
+                ]
+            },
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Joey Smith",
+                    "email": "jsmith@webinertia.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "A demo blog workload for Webware applications: joined tables, message-bus reads, and a page that fans its queries out across the pool.",
+            "keywords": [
+                "demo",
+                "message-bus",
+                "mezzio",
+                "phpdb",
+                "webware"
+            ],
+            "support": {
+                "source": "https://github.com/webinertia/webware-demo-blog/tree/1.0.0-alpha.1",
+                "issues": "https://github.com/webinertia/webware-demo-blog/issues"
+            },
+            "time": "2026-12-13T20:13:51+00:00"
         },
         {
             "name": "webware/webware-event",

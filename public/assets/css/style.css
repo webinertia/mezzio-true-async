@@ -24,3 +24,27 @@ a:hover {
 a:active {
     text-decoration: none;
 }
+/* Demo workload */
+.demo-section { margin-bottom: 2rem; }
+.demo-section-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.demo-post-card { border-bottom: 1px solid var(--pico-muted-border-color); padding-bottom: 1rem; margin-bottom: 1rem; }
+.demo-post-card-header h2 { margin-bottom: .25rem; }
+.demo-post-meta { color: var(--pico-muted-color); font-size: .85rem; margin: 0; }
+.demo-post-excerpt { margin: .5rem 0; }
+.demo-tag-list { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; padding: 0; margin: .5rem 0 0; }
+.demo-tag { background: var(--pico-secondary-background); color: var(--pico-secondary-inverse); border-radius: 1rem; font-size: .75rem; padding: .1rem .6rem; }
+.demo-pager { display: flex; align-items: center; gap: 1rem; justify-content: center; padding: 1rem 0; }
+.demo-button { background: var(--pico-primary-background); color: var(--pico-primary-inverse); border-radius: .4rem; padding: .4rem .9rem; }
+.demo-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.demo-table th, .demo-table td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--pico-muted-border-color); }
+.demo-stat-list { list-style: none; padding: 0; }
+.demo-stat-list li { display: flex; justify-content: space-between; padding: .25rem 0; border-bottom: 1px solid var(--pico-muted-border-color); }
+.demo-post-full-header h1 { margin-bottom: .25rem; }
+.demo-post-body { line-height: 1.6; margin: 1.5rem 0; }
+.demo-author-bio { background: var(--pico-card-background-color); border-left: 3px solid var(--pico-primary); padding: .75rem 1rem; }
+.demo-comment { border-top: 1px solid var(--pico-muted-border-color); padding: .75rem 0; }
+.demo-comment-header { display: flex; justify-content: space-between; }
+.demo-comment-date { color: var(--pico-muted-color); font-size: .8rem; }
+.demo-related-list { list-style: none; padding: 0; }
+.demo-related-list li { padding: .4rem 0; border-bottom: 1px solid var(--pico-muted-border-color); }
