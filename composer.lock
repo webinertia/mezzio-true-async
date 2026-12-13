@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ca7733fa0d225faf5b850b09621b3733",
+    "content-hash": "97ab5b269dec063f329e16fefb71238a",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -554,16 +554,16 @@
         },
         {
             "name": "laminas/laminas-stratigility",
-            "version": "4.4.0",
+            "version": "4.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-stratigility.git",
-                "reference": "55ff33071cd79a739c3ed5fdefe936574363ac1f"
+                "reference": "eedae8fcb245bb3e4499381e5bb374cbd668e999"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-stratigility/zipball/55ff33071cd79a739c3ed5fdefe936574363ac1f",
-                "reference": "55ff33071cd79a739c3ed5fdefe936574363ac1f",
+                "url": "https://api.github.com/repos/laminas/laminas-stratigility/zipball/eedae8fcb245bb3e4499381e5bb374cbd668e999",
+                "reference": "eedae8fcb245bb3e4499381e5bb374cbd668e999",
                 "shasum": ""
             },
             "require": {
@@ -630,8 +630,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-11-12T11:01:05+00:00",
-            "published-time": "2026-11-12T11:01:39+00:00"
+            "time": "2026-12-10T23:27:24+00:00",
+            "published-time": "2026-12-10T23:27:58+00:00"
         },
         {
             "name": "laminas/laminas-translator",
@@ -1439,6 +1439,137 @@
             },
             "time": "2026-09-09T16:22:59+00:00",
             "published-time": "2026-09-09T16:24:30+00:00"
+        },
+        {
+            "name": "php-db/phpdb",
+            "version": "0.6.x-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-db/phpdb.git",
+                "reference": "cddbd47d2b8d43656aa038b87dc3361da1b41ff2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-db/phpdb/zipball/cddbd47d2b8d43656aa038b87dc3361da1b41ff2",
+                "reference": "cddbd47d2b8d43656aa038b87dc3361da1b41ff2",
+                "shasum": ""
+            },
+            "require": {
+                "laminas/laminas-servicemanager": "^3.0.0 || ^4.0.0",
+                "laminas/laminas-stdlib": "^3.20.0",
+                "php": "~8.3.0 || ~8.4.0 || ~8.5.0"
+            },
+            "conflict": {
+                "zendframework/zend-db": "*"
+            },
+            "require-dev": {
+                "infection/infection": "^0.34.1",
+                "laminas/laminas-eventmanager": "^3.14.0",
+                "laminas/laminas-hydrator": "^4.6.0",
+                "php-db/phpdb-qa-tools": "0.1.x-dev",
+                "phpbench/phpbench": "^1.4",
+                "phpunit/phpunit": "^11.5.42",
+                "rector/rector": "^2.0"
+            },
+            "suggest": {
+                "laminas/laminas-eventmanager": "Laminas\\EventManager component",
+                "laminas/laminas-hydrator": "(^5.0.0) Laminas\\Hydrator component for using HydratingResultSets"
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "laminas": {
+                    "config-provider": "PhpDb\\ConfigProvider"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "PhpDb\\": "src/",
+                    "CustomRule\\PHPUnit\\": "rector/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "Database abstraction layer, SQL abstraction, result set abstraction, and RowDataGateway and TableDataGateway implementations",
+            "homepage": "https://php-db.dev",
+            "keywords": [
+                "db",
+                "laminas",
+                "mezzio",
+                "php-db"
+            ],
+            "support": {
+                "docs": "https://docs.php-db.dev/",
+                "issues": "https://github.com/php-db/phpdb/issues",
+                "source": "https://github.com/php-db/phpdb"
+            },
+            "time": "2026-12-07T00:12:12+00:00",
+            "published-time": "2026-12-07T00:12:19+00:00"
+        },
+        {
+            "name": "php-db/phpdb-mysql",
+            "version": "0.5.x-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-db/phpdb-mysql.git",
+                "reference": "c66aa929d27bce2fc1a94d2d1245a1fbe7591e77"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-db/phpdb-mysql/zipball/c66aa929d27bce2fc1a94d2d1245a1fbe7591e77",
+                "reference": "c66aa929d27bce2fc1a94d2d1245a1fbe7591e77",
+                "shasum": ""
+            },
+            "require": {
+                "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+                "php-db/phpdb": "^0.6.x-dev"
+            },
+            "require-dev": {
+                "ext-mysqli": "*",
+                "ext-pdo_mysql": "*",
+                "infection/infection": "^0.34.2",
+                "php-db/phpdb-qa-tools": "0.1.x-dev",
+                "phpunit/phpunit": "^12.5.33"
+            },
+            "suggest": {
+                "ext-mysqli": "Required for MySQLi support",
+                "ext-pdo_mysql": "Required for PDO MySQL support",
+                "laminas/laminas-eventmanager": "Required for TableGateway events support"
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "laminas": {
+                    "config-provider": "PhpDb\\Mysql\\ConfigProvider"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "PhpDb\\Mysql\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "MySQL support for php-db",
+            "homepage": "https://github.com/php-db/phpdb-mysql/discussions",
+            "keywords": [
+                "db",
+                "laminas",
+                "mezzio",
+                "mysql",
+                "php-db"
+            ],
+            "support": {
+                "forum": "https://github.com/php-db/phpdb-mysql/discussions",
+                "issues": "https://github.com/php-db/phpdb-mysql/issues",
+                "source": "https://github.com/php-db/phpdb-mysql"
+            },
+            "time": "2026-12-12T16:00:16+00:00",
+            "published-time": "2026-12-12T16:00:20+00:00"
         },
         {
             "name": "php-standard-library/ansi",
@@ -4451,6 +4582,88 @@
             "published-time": "2026-12-10T12:19:27+00:00"
         },
         {
+            "name": "tracy/tracy",
+            "version": "v2.12.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/nette/tracy.git",
+                "reference": "05919f5d793bc7eb938e5a9c1480495bb2385f97"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/nette/tracy/zipball/05919f5d793bc7eb938e5a9c1480495bb2385f97",
+                "reference": "05919f5d793bc7eb938e5a9c1480495bb2385f97",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "ext-session": "*",
+                "php": "8.2 - 8.6"
+            },
+            "conflict": {
+                "nette/di": "<3.0"
+            },
+            "require-dev": {
+                "latte/latte": "^2.5 || ^3.0",
+                "nette/di": "^3.1",
+                "nette/http": "^3.0",
+                "nette/mail": "^3.1 || ^4.0",
+                "nette/phpstan-rules": "^1.0",
+                "nette/tester": "^2.6",
+                "nette/utils": "^3.0 || ^4.0",
+                "phpstan/extension-installer": "^1.4@stable",
+                "phpstan/phpstan": "^2.3@stable",
+                "psr/log": "^1.0 || ^2.0 || ^3.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "2.12-dev"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "src/Tracy/functions.php"
+                ],
+                "psr-4": {
+                    "Tracy\\": "src"
+                },
+                "classmap": [
+                    "src"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "David Grudl",
+                    "homepage": "https://davidgrudl.com"
+                }
+            ],
+            "description": "😎 Tracy: the addictive PHP debugger. Clear error pages with full context, a debug bar, readable dumps, AJAX and CLI support, and logging with e-mail alerts in production.",
+            "homepage": "https://tracy.nette.org",
+            "keywords": [
+                "debug bar",
+                "debugger",
+                "debugging",
+                "dump",
+                "error handler",
+                "logging",
+                "nette",
+                "tracy",
+                "var_dump",
+                "whoops"
+            ],
+            "support": {
+                "issues": "https://github.com/nette/tracy/issues",
+                "source": "https://github.com/nette/tracy/tree/v2.12.3"
+            },
+            "time": "2026-12-01T14:14:15+00:00",
+            "published-time": "2026-12-01T14:21:02+00:00"
+        },
+        {
             "name": "webmozart/assert",
             "version": "2.6.0",
             "source": {
@@ -4516,6 +4729,71 @@
             },
             "time": "2026-12-09T11:00:09+00:00",
             "published-time": "2026-12-09T11:00:28+00:00"
+        },
+        {
+            "name": "webware/message-bus",
+            "version": "2.0.0-beta.11",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/webinertia/message-bus.git",
+                "reference": "dd13b62700228868ebe7c630ceac009496cfc553"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/webinertia/message-bus/zipball/dd13b62700228868ebe7c630ceac009496cfc553",
+                "reference": "dd13b62700228868ebe7c630ceac009496cfc553",
+                "shasum": ""
+            },
+            "require": {
+                "php": "~8.4.1 || ~8.5.0 || ~8.6.0",
+                "psr/container": "^2.0"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35.0",
+                "laminas/laminas-servicemanager": "^4.0.0",
+                "php-standard-library/type": "^6.4.2",
+                "phpbench/phpbench": "^1.7",
+                "phpunit/phpunit": "^13.4.4",
+                "roave/backward-compatibility-check": "^8.21.0",
+                "roave/security-advisories": "dev-master",
+                "webware/webware-tools": "^1.1.4"
+            },
+            "suggest": {
+                "laminas/laminas-servicemanager": "Laminas\\ServiceManager component"
+            },
+            "type": "library",
+            "extra": {
+                "laminas": {
+                    "config-provider": "Webware\\MessageBus\\ConfigProvider"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "src/functions/priority_queue_reducer_factory.php",
+                    "src/functions/collection_mapper_factory.php"
+                ],
+                "psr-4": {
+                    "Webware\\MessageBus\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "MessageBus for Mezzio",
+            "homepage": "https://github.com/webinertia/message-bus/discussions",
+            "keywords": [
+                "messagebus",
+                "mezzio",
+                "webware"
+            ],
+            "support": {
+                "forum": "https://github.com/webinertia/message-bus/discussions",
+                "issues": "https://github.com/webinertia/message-bus/issues",
+                "source": "https://github.com/webinertia/message-bus"
+            },
+            "time": "2026-11-22T09:29:37+00:00",
+            "published-time": "2026-11-22T09:31:47+00:00"
         },
         {
             "name": "webware/webware-async",
@@ -4924,16 +5202,16 @@
         },
         {
             "name": "webware/webware-tools",
-            "version": "2.1.2",
+            "version": "2.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webinertia/webware-tools.git",
-                "reference": "89f1b43082a889592406fd0f4b8dc9021b274c37"
+                "reference": "50f032343daf03e86aabdf782a61f8e93e342c5c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webinertia/webware-tools/zipball/89f1b43082a889592406fd0f4b8dc9021b274c37",
-                "reference": "89f1b43082a889592406fd0f4b8dc9021b274c37",
+                "url": "https://api.github.com/repos/webinertia/webware-tools/zipball/50f032343daf03e86aabdf782a61f8e93e342c5c",
+                "reference": "50f032343daf03e86aabdf782a61f8e93e342c5c",
                 "shasum": ""
             },
             "require": {
@@ -4962,25 +5240,96 @@
             ],
             "support": {
                 "issues": "https://github.com/webinertia/webware-tools/issues",
-                "source": "https://github.com/webinertia/webware-tools/tree/2.1.2"
+                "source": "https://github.com/webinertia/webware-tools/tree/2.1.3"
             },
-            "time": "2026-12-13T07:59:28+00:00",
-            "published-time": "2026-12-13T07:59:45+00:00"
+            "time": "2026-12-13T17:19:03+00:00",
+            "published-time": "2026-12-13T17:20:21+00:00"
+        },
+        {
+            "name": "webware/webware-traccio-async",
+            "version": "1.0.0-alpha.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/webinertia/webware-traccio-async.git",
+                "reference": "f2ccde31b65e11eb08e9f89507141d39b1753327"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/webinertia/webware-traccio-async/zipball/f2ccde31b65e11eb08e9f89507141d39b1753327",
+                "reference": "f2ccde31b65e11eb08e9f89507141d39b1753327",
+                "shasum": ""
+            },
+            "require": {
+                "ext-true_async": "*",
+                "laminas/laminas-diactoros": "^3.10",
+                "php": "^8.6",
+                "php-db/phpdb": "^0.6.0",
+                "psr/container": "^2.0",
+                "psr/http-message": "^1.1 || ^2.0",
+                "psr/http-server-handler": "^1.0",
+                "psr/http-server-middleware": "^1.0",
+                "tracy/tracy": "^2.12"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35.0",
+                "mezzio/mezzio-router": "^4.3",
+                "phpbench/phpbench": "^1.7",
+                "phpunit/phpunit": "^13.4.4",
+                "roave/security-advisories": "dev-master",
+                "true-async/ide-helper": "^1.0",
+                "webware/webware-tools": "^2.1"
+            },
+            "type": "library",
+            "extra": {
+                "laminas": {
+                    "config-provider": "Webware\\TraccioAsync\\ConfigProvider"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Webware\\TraccioAsync\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Joey Smith",
+                    "email": "jsmith@webinertia.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Traccio debug bar for applications running on the TrueAsync server, where Tracy's shutdown rendering never reaches the response.",
+            "keywords": [
+                "mezzio",
+                "traccio",
+                "tracy",
+                "trueasync",
+                "webware"
+            ],
+            "support": {
+                "issues": "https://github.com/webinertia/webware-traccio-async/issues",
+                "source": "https://github.com/webinertia/webware-traccio-async/tree/1.0.0-alpha.4"
+            },
+            "time": "2026-12-13T20:00:28+00:00",
+            "published-time": "2026-12-13T20:00:35+00:00"
         }
     ],
     "packages-dev": [
         {
             "name": "colinodell/json5",
-            "version": "v3.0.0",
+            "version": "v3.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/colinodell/json5.git",
-                "reference": "5724d21bc5c910c2560af1b8915f0cc0163579c8"
+                "reference": "18845fb9fec14f03c77cd9cba41020cadcda5aa9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/colinodell/json5/zipball/5724d21bc5c910c2560af1b8915f0cc0163579c8",
-                "reference": "5724d21bc5c910c2560af1b8915f0cc0163579c8",
+                "url": "https://api.github.com/repos/colinodell/json5/zipball/18845fb9fec14f03c77cd9cba41020cadcda5aa9",
+                "reference": "18845fb9fec14f03c77cd9cba41020cadcda5aa9",
                 "shasum": ""
             },
             "require": {
@@ -4990,11 +5339,11 @@
             },
             "require-dev": {
                 "mikehaertl/php-shellcommand": "^1.7.0",
-                "phpstan/phpstan": "^1.10.57",
+                "phpstan/phpstan": "^2.0",
                 "scrutinizer/ocular": "^1.9",
                 "squizlabs/php_codesniffer": "^3.8.1",
-                "symfony/finder": "^6.0|^7.0",
-                "symfony/phpunit-bridge": "^7.0.3"
+                "symfony/finder": "^6.0|^7.0|^8.0",
+                "symfony/phpunit-bridge": "^7.0.3|^8.0"
             },
             "bin": [
                 "bin/json5"
@@ -5035,7 +5384,7 @@
             ],
             "support": {
                 "issues": "https://github.com/colinodell/json5/issues",
-                "source": "https://github.com/colinodell/json5/tree/v3.0.0"
+                "source": "https://github.com/colinodell/json5/tree/v3.1.1"
             },
             "funding": [
                 {
@@ -5055,8 +5404,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2024-02-09T13:06:12+00:00",
-            "published-time": "2024-02-09T13:06:43+00:00"
+            "time": "2026-12-12T17:23:47+00:00",
+            "published-time": "2026-12-12T17:24:12+00:00"
         },
         {
             "name": "composer/pcre",
@@ -5669,16 +6018,16 @@
         },
         {
             "name": "infection/infection",
-            "version": "0.35.15",
+            "version": "0.35.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/infection/infection.git",
-                "reference": "3ca7a537565e996af0d6b418ef65f924bd749834"
+                "reference": "130bbd176e2d10528455618344133b0c2d0defe3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/infection/infection/zipball/3ca7a537565e996af0d6b418ef65f924bd749834",
-                "reference": "3ca7a537565e996af0d6b418ef65f924bd749834",
+                "url": "https://api.github.com/repos/infection/infection/zipball/130bbd176e2d10528455618344133b0c2d0defe3",
+                "reference": "130bbd176e2d10528455618344133b0c2d0defe3",
                 "shasum": ""
             },
             "require": {
@@ -5794,7 +6143,7 @@
             ],
             "support": {
                 "issues": "https://github.com/infection/infection/issues",
-                "source": "https://github.com/infection/infection/tree/0.35.15"
+                "source": "https://github.com/infection/infection/tree/0.35.16"
             },
             "funding": [
                 {
@@ -5806,8 +6155,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-11-30T22:29:44+00:00",
-            "published-time": "2026-12-01T05:06:01+00:00"
+            "time": "2026-12-13T11:28:17+00:00",
+            "published-time": "2026-12-13T11:31:14+00:00"
         },
         {
             "name": "infection/mutator",
@@ -7057,12 +7406,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/Roave/SecurityAdvisories.git",
-                "reference": "8b8be0af14acfb33fd07a9acd41cb52938264731"
+                "reference": "99675616c37339f4f8e26c7114b746b967e2da85"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Roave/SecurityAdvisories/zipball/8b8be0af14acfb33fd07a9acd41cb52938264731",
-                "reference": "8b8be0af14acfb33fd07a9acd41cb52938264731",
+                "url": "https://api.github.com/repos/Roave/SecurityAdvisories/zipball/99675616c37339f4f8e26c7114b746b967e2da85",
+                "reference": "99675616c37339f4f8e26c7114b746b967e2da85",
                 "shasum": ""
             },
             "conflict": {
@@ -7209,7 +7558,7 @@
                 "code16/sharp": "<9.23|>=10.0.0.0-beta1,<10.0.0.0-beta4",
                 "codeception/codeception": "<3.1.3|>=4,<4.1.22",
                 "codeigniter/framework": "<3.1.10",
-                "codeigniter4/framework": "<4.7.6",
+                "codeigniter4/framework": "<4.7.7",
                 "codeigniter4/shield": "<1.0.0.0-beta8",
                 "codiad/codiad": "<=2.8.4",
                 "codingms/additional-tca": ">=1.7,<1.15.17|>=1.16,<1.16.9",
@@ -7565,7 +7914,7 @@
                 "lara-zeus/artemis": ">=1,<=1.0.6",
                 "lara-zeus/dynamic-dashboard": ">=3,<=3.0.1",
                 "laravel/fortify": "<1.11.1",
-                "laravel/framework": "<12.74|>=13,<13.44.1",
+                "laravel/framework": "<12.76|>=13,<13.46",
                 "laravel/laravel": ">=5.4,<5.4.22",
                 "laravel/passport": ">=13,<13.7.1",
                 "laravel/pulse": "<1.3.1",
@@ -7857,6 +8206,7 @@
                 "reportico-web/reportico": "<=8.1",
                 "rhukster/dom-sanitizer": "<1.0.10",
                 "rhyru9/waffle": "<0.2.1",
+                "riari/laravel-forum": ">=7.0.3,<7.0.4|>=8,<8.0.2",
                 "rissc/module-printformer": "<101.7.8",
                 "rmccue/requests": ">=1.6,<1.8",
                 "roadiz/documents": "<2.3.42|>=2.4,<2.5.44|>=2.6,<2.6.28|>=2.7,<2.7.9",
@@ -7918,7 +8268,7 @@
                 "silverstripe/versioned-admin": ">=1,<1.11.1",
                 "simogeo/filemanager": "<=2.5",
                 "simple-updates/phpwhois": "<=1",
-                "simplesamlphp/saml2": "<4.19.3|>=4.20,<=4.20.2|>=5,<5.0.6|>=6,<6.2.1|>=6.2.2,<=6.2.3|>=7.0.0.0-RC1,<7.0.0.0-RC2",
+                "simplesamlphp/saml2": "<4.19.3|>=4.20,<=4.20.2|>=5,<5.0.16|>=6,<6.2.1|>=6.2.2,<=6.2.3|>=7.0.0.0-RC1,<7.0.0.0-RC2",
                 "simplesamlphp/saml2-legacy": "<4.19.3|>=4.20,<=4.20.2",
                 "simplesamlphp/simplesamlphp": "<=2.4.6|>=2.5,<=2.5.1",
                 "simplesamlphp/simplesamlphp-module-casserver": "<=7.0.2",
@@ -7941,7 +8291,7 @@
                 "smile/module-gift-sales-rule": ">=1,<1.2|>=2,<2.0.2",
                 "smile/module-retailer": ">=1.2,<2.0.4",
                 "smile/module-scoped-eav": ">=1,<1.3.10",
-                "snipe/snipe-it": "<8.7",
+                "snipe/snipe-it": "<8.8",
                 "socalnick/scn-social-auth": "<1.15.2",
                 "socialiteproviders/steam": "<1.1",
                 "solidinvoice/solidinvoice": "<=2.3.15",
@@ -7953,7 +8303,9 @@
                 "spatie/schema-org": ">=3.23.1,<3.23.2|>=4,<4.0.2",
                 "spencer14420/sp-php-email-handler": "<1",
                 "spipu/html2pdf": "<5.2.8",
+                "spiral/framework": "<3.13.1|>=3.14,<3.17.1",
                 "spiral/roadrunner": "<2025.1",
+                "spiral/session": "<3.13.1|>=3.14,<3.17.1",
                 "spomky-labs/cbor-php": "<3.3.5|>=3.4,<3.4.3",
                 "spomky-labs/otphp": "<11.4.5|>=11.5,<11.5.2",
                 "spomky-labs/pki-framework": "<1.6.4",
@@ -8294,8 +8646,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T00:36:37+00:00",
-            "published-time": "2026-12-10T00:36:43+00:00"
+            "time": "2026-12-12T16:33:27+00:00",
+            "published-time": "2026-12-12T16:33:32+00:00"
         },
         {
             "name": "sanmai/di-container",
@@ -10311,86 +10663,40 @@
             "published-time": "2026-11-29T12:26:00+00:00"
         },
         {
-            "name": "tracy/tracy",
-            "version": "v2.12.3",
+            "name": "true-async/ide-helper",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/nette/tracy.git",
-                "reference": "05919f5d793bc7eb938e5a9c1480495bb2385f97"
+                "url": "https://github.com/true-async/ide-helper.git",
+                "reference": "1b96d5d3e68f7e54fca2b0bac4f0fd8fc313d7b3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/tracy/zipball/05919f5d793bc7eb938e5a9c1480495bb2385f97",
-                "reference": "05919f5d793bc7eb938e5a9c1480495bb2385f97",
+                "url": "https://api.github.com/repos/true-async/ide-helper/zipball/1b96d5d3e68f7e54fca2b0bac4f0fd8fc313d7b3",
+                "reference": "1b96d5d3e68f7e54fca2b0bac4f0fd8fc313d7b3",
                 "shasum": ""
             },
-            "require": {
-                "ext-json": "*",
-                "ext-session": "*",
-                "php": "8.2 - 8.6"
-            },
-            "conflict": {
-                "nette/di": "<3.0"
-            },
-            "require-dev": {
-                "latte/latte": "^2.5 || ^3.0",
-                "nette/di": "^3.1",
-                "nette/http": "^3.0",
-                "nette/mail": "^3.1 || ^4.0",
-                "nette/phpstan-rules": "^1.0",
-                "nette/tester": "^2.6",
-                "nette/utils": "^3.0 || ^4.0",
-                "phpstan/extension-installer": "^1.4@stable",
-                "phpstan/phpstan": "^2.3@stable",
-                "psr/log": "^1.0 || ^2.0 || ^3.0"
-            },
             "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "2.12-dev"
-                }
-            },
-            "autoload": {
-                "files": [
-                    "src/Tracy/functions.php"
-                ],
-                "psr-4": {
-                    "Tracy\\": "src"
-                },
-                "classmap": [
-                    "src"
-                ]
-            },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "BSD-3-Clause"
+                "MIT"
             ],
-            "authors": [
-                {
-                    "name": "David Grudl",
-                    "homepage": "https://davidgrudl.com"
-                }
-            ],
-            "description": "😎 Tracy: the addictive PHP debugger. Clear error pages with full context, a debug bar, readable dumps, AJAX and CLI support, and logging with e-mail alerts in production.",
-            "homepage": "https://tracy.nette.org",
+            "description": "IDE helper / stubs for the TrueAsync ecosystem: the async extension, the HTTP server, and the ClickHouse client",
             "keywords": [
-                "debug bar",
-                "debugger",
-                "debugging",
-                "dump",
-                "error handler",
-                "logging",
-                "nette",
-                "tracy",
-                "var_dump",
-                "whoops"
+                "async",
+                "clickhouse",
+                "coroutine",
+                "http-server",
+                "ide-helper",
+                "stubs",
+                "true-async"
             ],
             "support": {
-                "issues": "https://github.com/nette/tracy/issues",
-                "source": "https://github.com/nette/tracy/tree/v2.12.3"
+                "issues": "https://github.com/true-async/ide-helper/issues",
+                "source": "https://github.com/true-async/ide-helper/tree/v1.0.0"
             },
-            "time": "2026-12-01T14:14:15+00:00",
-            "published-time": "2026-12-01T14:21:02+00:00"
+            "time": "2026-11-23T19:10:35+00:00",
+            "published-time": "2026-11-23T19:16:55+00:00"
         },
         {
             "name": "webmozart/glob",
@@ -10441,75 +10747,14 @@
             },
             "time": "2024-03-07T20:33:40+00:00",
             "published-time": "2024-03-07T20:34:42+00:00"
-        },
-        {
-            "name": "webware/traccio",
-            "version": "1.1.x-dev",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/webinertia/traccio.git",
-                "reference": "c07d6408110eea66d0ca8d74d7c242f8a52fdb71"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/webinertia/traccio/zipball/c07d6408110eea66d0ca8d74d7c242f8a52fdb71",
-                "reference": "c07d6408110eea66d0ca8d74d7c242f8a52fdb71",
-                "shasum": ""
-            },
-            "require": {
-                "php": "~8.4.1 || ~8.5.0 || ~8.6.0",
-                "tracy/tracy": "^2.11.0"
-            },
-            "require-dev": {
-                "ext-pdo": "*",
-                "ext-pdo_sqlite": "*",
-                "infection/infection": "^0.35.0",
-                "laminas/laminas-diactoros": "^3.10.1",
-                "mezzio/mezzio": "^3.26",
-                "php-db/phpdb-sqlite": "^0.2.0",
-                "phpbench/phpbench": "^1.7",
-                "phpunit/phpunit": "^13.4.4",
-                "roave/backward-compatibility-check": "^8.21.0",
-                "roave/security-advisories": "dev-master",
-                "webware/webware-tools": "^1.1.8"
-            },
-            "default-branch": true,
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Webware\\Traccio\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Joey Smith",
-                    "email": "jsmith@webinertia.net",
-                    "homepage": "https://github.com/tyrsson/traccio/discussions",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Tracy Debugger integration and profiler for Mezzio apps.",
-            "keywords": [
-                "webware",
-                "webware traccio"
-            ],
-            "support": {
-                "issues": "https://github.com/webinertia/traccio/issues",
-                "source": "https://github.com/webinertia/traccio/tree/1.1.x"
-            },
-            "time": "2026-12-06T10:49:01+00:00",
-            "published-time": "2026-12-06T10:49:06+00:00"
         }
     ],
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "roave/security-advisories": 20,
-        "webware/traccio": 20
+        "php-db/phpdb": 20,
+        "php-db/phpdb-mysql": 20,
+        "roave/security-advisories": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

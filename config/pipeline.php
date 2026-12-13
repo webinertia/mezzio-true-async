@@ -14,16 +14,24 @@ use Mezzio\Router\Middleware\ImplicitOptionsMiddleware;
 use Mezzio\Router\Middleware\MethodNotAllowedMiddleware;
 use Mezzio\Router\Middleware\RouteMiddleware;
 use Psr\Container\ContainerInterface;
-use Webware\Traccio\Middleware\TracyDebuggerMiddleware;
+use Webware\TraccioAsync\Http\Middleware\TracyAssetsMiddleware;
+use Webware\TraccioAsync\Http\Middleware\TracyBarMiddleware;
 
 // Setup middleware pipeline:
 
 return function (Application $app, MiddlewareFactory $factory, ContainerInterface $container): void {
     // The error handler should be the first (most outer) middleware to catch
     // all Exceptions.
-    class_exists(TracyDebuggerMiddleware::class) && $container->get('config')['debug']
-        ? $app->pipe(TracyDebuggerMiddleware::class)
-        : $app->pipe(ErrorHandler::class);
+    // Tracy replaces the error handler on this host: its bar is what reports errors.
+    $tracy = class_exists(TracyBarMiddleware::class) && (bool) $container->get('config')['debug'];
+
+    if ($tracy) {
+        // The bar's loader script asks for this bundle, and nothing else serves it.
+        $app->pipe(TracyAssetsMiddleware::class);
+        $app->pipe(TracyBarMiddleware::class);
+    } else {
+        $app->pipe(ErrorHandler::class);
+    }
 
     $app->pipe(ServerUrlMiddleware::class);
 
@@ -68,6 +76,9 @@ return function (Application $app, MiddlewareFactory $factory, ContainerInterfac
     // - route-based authentication
     // - route-based validation
     // - etc.
+
+    // The database route's query is dispatched from middleware; handlers render only.
+    $app->pipe('/db', App\Http\Middleware\PingCountMiddleware::class);
 
     // Register the dispatch middleware in the middleware pipeline
     $app->pipe(DispatchMiddleware::class);
