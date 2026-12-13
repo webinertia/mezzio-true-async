@@ -28,7 +28,7 @@
         "webware/webware-async": "^1.0.0-alpha.3",
         "webware/webware-configmanager": "^1.0.0-alpha.6",
         "webware/webware-console": "^1.0.0-alpha.12",
-        "webware/webware-tools": "^2.0"
+        "webware/webware-tools": "^2.1"
     },
     "require-dev": {
         "infection/infection": "^0.35.0",
