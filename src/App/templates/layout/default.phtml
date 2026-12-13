@@ -67,6 +67,21 @@ $this->headScript()
                         </a>
                     </li>
                     <li>
+                        <a href="<?= $this->url('posts.list') ?>">
+                            <i class="fa fa-newspaper"></i> Posts
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<?= $this->url('dashboard') ?>">
+                            <i class="fa fa-gauge-high"></i> Async dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<?= $this->url('api.db') ?>?format=html">
+                            <i class="fa fa-database"></i> DB
+                        </a>
+                    </li>
+                    <li>
                         <a href="<?= $this->url('api.ping') ?>">
                             Ping Test
                         </a>

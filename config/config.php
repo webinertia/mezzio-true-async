@@ -37,6 +37,7 @@ $aggregator = new ConfigAggregator([
     Webware\TraccioAsync\ConfigProvider::class,
     // Default App module config
     ConfigProvider::class,
+    Webware\Demo\Blog\ConfigProvider::class,
     // Load application config in a pre-defined order in such a way that local settings
     // overwrite global settings. (Loaded as first to last):
     //   - `global.php`
