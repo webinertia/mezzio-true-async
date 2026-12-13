@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1a05f12736a87397eecbd0572b2fba91",
+    "content-hash": "69983e1c04e49b34bbf19487d470d246",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -5344,16 +5344,16 @@
         },
         {
             "name": "webware/webware-traccio-async",
-            "version": "1.0.0-alpha.4",
+            "version": "1.0.0-alpha.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webinertia/webware-traccio-async.git",
-                "reference": "f2ccde31b65e11eb08e9f89507141d39b1753327"
+                "reference": "b22516753818474f4558d367afba2c3f80216124"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webinertia/webware-traccio-async/zipball/f2ccde31b65e11eb08e9f89507141d39b1753327",
-                "reference": "f2ccde31b65e11eb08e9f89507141d39b1753327",
+                "url": "https://api.github.com/repos/webinertia/webware-traccio-async/zipball/b22516753818474f4558d367afba2c3f80216124",
+                "reference": "b22516753818474f4558d367afba2c3f80216124",
                 "shasum": ""
             },
             "require": {
@@ -5408,10 +5408,10 @@
             ],
             "support": {
                 "issues": "https://github.com/webinertia/webware-traccio-async/issues",
-                "source": "https://github.com/webinertia/webware-traccio-async/tree/1.0.0-alpha.4"
+                "source": "https://github.com/webinertia/webware-traccio-async/tree/1.0.0-alpha.5"
             },
-            "time": "2026-12-13T20:00:28+00:00",
-            "published-time": "2026-12-13T20:00:35+00:00"
+            "time": "2026-12-13T21:25:49+00:00",
+            "published-time": "2026-12-13T21:26:06+00:00"
         }
     ],
     "packages-dev": [
