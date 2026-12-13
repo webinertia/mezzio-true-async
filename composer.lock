@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "69983e1c04e49b34bbf19487d470d246",
+    "content-hash": "d16de9f83ad01959b1884fa7ed30cb77",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -4797,16 +4797,16 @@
         },
         {
             "name": "webware/webware-async",
-            "version": "1.0.0-alpha.3",
+            "version": "1.0.0-alpha.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webinertia/webware-async.git",
-                "reference": "7401b71fa15e87e6f4f13ccef3798ea4f2d83b89"
+                "reference": "b90cf6e622aa12d5750992df9489cb42c68afc68"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webinertia/webware-async/zipball/7401b71fa15e87e6f4f13ccef3798ea4f2d83b89",
-                "reference": "7401b71fa15e87e6f4f13ccef3798ea4f2d83b89",
+                "url": "https://api.github.com/repos/webinertia/webware-async/zipball/b90cf6e622aa12d5750992df9489cb42c68afc68",
+                "reference": "b90cf6e622aa12d5750992df9489cb42c68afc68",
                 "shasum": ""
             },
             "require": {
@@ -4879,10 +4879,10 @@
             "support": {
                 "chat": "https://discord.gg/89DfgmuF6C",
                 "issues": "https://github.com/webinertia/webware-async/issues",
-                "source": "https://github.com/webinertia/webware-async/tree/1.0.0-alpha.3"
+                "source": "https://github.com/webinertia/webware-async/tree/1.0.0-alpha.4"
             },
-            "time": "2026-12-12T21:24:17+00:00",
-            "published-time": "2026-12-12T21:43:53+00:00"
+            "time": "2026-12-13T23:11:12+00:00",
+            "published-time": "2026-12-13T23:11:22+00:00"
         },
         {
             "name": "webware/webware-configmanager",
