@@ -44,13 +44,31 @@ final class PingCountHandlerTest extends TestCase
     }
 
     #[Test]
+    public function aRowWithoutATotalYieldsZero(): void
+    {
+        static::assertSame(
+            0,
+            self::handler(
+                row: [],
+            )
+                ->handle(new PingCountQuery())
+                ->getResult(),
+        );
+    }
+
+    #[Test]
     public function itRejectsAMessageItDoesNotHandle(): void
     {
+        $message = $this->createStub(MessageInterface::class);
+
         $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage(
+            'Expected a ' . PingCountQuery::class . ', got ' . $message::class . '.',
+        );
 
         self::handler(
             row: ['total' => 1],
-        )->handle($this->createStub(MessageInterface::class));
+        )->handle($message);
     }
 
     #[Test]
