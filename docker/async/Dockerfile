@@ -2,7 +2,7 @@ FROM trueasync/php-true-async:1.1.3-php8.6
 
 STOPSIGNAL SIGTERM
 
-COPY --from=composer:2.11.3 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2.11.4 /usr/bin/composer /usr/bin/composer
 
 RUN set -eux; \
     apt-get update; \
