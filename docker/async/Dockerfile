@@ -1,4 +1,4 @@
-FROM trueasync/php-true-async:1.2.5-php8.6
+FROM trueasync/php-true-async:1.2.6-php8.6
 
 STOPSIGNAL SIGTERM
 
